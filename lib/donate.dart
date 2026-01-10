@@ -1,13 +1,17 @@
 // ignore_for_file: prefer_is_empty
 import 'package:blood_bank_logo/dbmanager.dart';
+import 'package:blood_bank_logo/location_serv.dart';
 import 'package:blood_bank_logo/mainscreen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:geolocator/geolocator.dart';
 
 // ignore: camel_case_types
 class donate extends StatefulWidget {
-  const donate({super.key});
+  donate({super.key});
+  get Location =>
+      Location(latitude: Position, longitude: Position, timestamp: Position);
 
   @override
   State<donate> createState() => _donateState();
@@ -16,11 +20,13 @@ class donate extends StatefulWidget {
 // ignore: camel_case_types
 class _donateState extends State<donate> {
   DbManager dbManager = DbManager();
+
   final _nameController = TextEditingController();
   final _agectrlr = TextEditingController();
   final _grpctrlr = TextEditingController();
   final _phctrlr = TextEditingController();
   final _formkey = GlobalKey<FormState>();
+  final _location = TextEditingController();
   String _selectedbloodgroup = 'A+';
 
   @override
@@ -30,7 +36,7 @@ class _donateState extends State<donate> {
         title: const Text(
           'Add Donor',
           style: TextStyle(
-            fontSize: 24.0,
+            fontSize: 15.0,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
@@ -46,8 +52,8 @@ class _donateState extends State<donate> {
             children: [
               Image.asset(
                 "assets/bloodbank.jpeg",
-                height: 100,
-                width: 125,
+                height: 80,
+                width: 100,
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -115,6 +121,20 @@ class _donateState extends State<donate> {
                   },
                 ),
               ),
+              Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      try {
+                        Position position = await getCurrentLocation();
+                        print("Latitude: ${position.latitude}");
+                        print("Longitude: ${position.longitude}");
+                      } catch (e) {
+                        print(e);
+                      }
+                    },
+                    child: const Text("Location"),
+                  )),
               const SizedBox(height: 20.0),
               ElevatedButton(
                 onPressed: () {
@@ -124,11 +144,17 @@ class _donateState extends State<donate> {
                   if (_formkey.currentState!.validate()) {
                     final name = _nameController.text;
                     final age = _agectrlr.text;
-                    final bgroup = _grpctrlr.text;
+                    final bdgoup = _grpctrlr.text;
                     final phone = _phctrlr.text;
+                    final location = _location.text;
 
                     final donor = Donner(
-                        name: name, age: age, bgroup: bgroup, phone: phone);
+                        name: name,
+                        age: age,
+                        bdgoup: bdgoup,
+                        phone: phone,
+                        location: location,
+                        role: '');
                     dbManager.insertStudent(donor).then((value) {
                       print("inserted");
                       Fluttertoast.showToast(
@@ -146,6 +172,7 @@ class _donateState extends State<donate> {
                     _grpctrlr.clear();
                     _phctrlr.clear();
                     _nameController.clear();
+                    _location.clear();
                   }
                 },
                 child: const Text('Submit'),

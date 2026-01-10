@@ -56,14 +56,27 @@ class DbManager {
 
 class Donner {
   int? id;
-  late String name, age, phone, bgroup;
+  final String name;
+  final String age;
+  final String phone;
+  final String bdgoup;
+  final String location;
+  final String role; // donor | acceptor | admin;
   Donner(
       {this.id,
       required this.name,
       required this.age,
-      required this.bgroup,
-      required this.phone});
+      required this.bdgoup,
+      required this.location,
+      required this.phone,
+      required this.role});
   Map<String, dynamic> toMap() {
-    return {"name": name, "age": age, "phone": phone, "bgroup": bgroup};
+    return {
+      "name": name,
+      "age": age,
+      "phone": phone,
+      "bgroup": bdgoup,
+      "location": location
+    };
   }
 }

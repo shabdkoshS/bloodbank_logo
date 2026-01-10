@@ -1,10 +1,10 @@
 // ignore_for_file: unnecessary_cast
 
 import 'package:animated_splash_screen/animated_splash_screen.dart';
+import 'package:blood_bank_logo/logpage.dart';
 import 'package:flutter/material.dart';
-import 'mainscreen.dart';
 
-void main() {
+void main() async {
   runApp(const MyApp());
 }
 
@@ -30,7 +30,7 @@ class FrontPage extends StatelessWidget {
         child: AnimatedSplashScreen(
           duration: 2500,
           splash: "assets/bloodbank.jpeg",
-          nextScreen: const MainScreen(),
+          nextScreen: Login(),
           splashTransition: SplashTransition.fadeTransition,
           backgroundColor: Colors.white,
         ),

@@ -1,5 +1,4 @@
 import 'package:blood_bank_logo/dbmanager.dart';
-import 'package:blood_bank_logo/donate.dart';
 import 'package:blood_bank_logo/logpage.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -74,6 +73,8 @@ class _MainScreenState extends State<MainScreen> {
                                     "Blood Group : ${snapshot.data![index]['bgroup']}"),
                                 Text(
                                     "Mobile Phone : ${snapshot.data![index]['phone']}"),
+                                Text(
+                                    "location : ${snapshot.data![index]['location']}"),
                               ],
                             ),
                             actions: [
@@ -104,7 +105,7 @@ class _MainScreenState extends State<MainScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const donate(),
+              builder: (context) => const Login(),
             ),
           );
         },

@@ -32,19 +32,19 @@ class _LoginState extends State<Login> {
   TextEditingController _ctrlr = TextEditingController();
   TextEditingController _pctrlr = TextEditingController();
   final _formkey = GlobalKey<FormState>();
-  String? validatePassword(String value) {
-    RegExp regex =
-        RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#&*~]).{8,}$');
-    if (value.isEmpty) {
-      return 'Please enter password';
-    } else {
-      if (!regex.hasMatch(value)) {
-        return 'Enter valid password';
-      } else {
-        return null;
-      }
-    }
-  }
+  // String? validatePassword(String value) {
+  //   RegExp regex =
+  //       RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#&*~]).{8,}$');
+  //   if (value.isEmpty) {
+  //     return 'Please enter password';
+  //   } else {
+  //     if (!regex.hasMatch(value)) {
+  //       return 'Enter valid password';
+  //     } else {
+  //       return null;
+  //     }
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -59,10 +59,10 @@ class _LoginState extends State<Login> {
             Padding(
               padding: const EdgeInsets.all(10.0),
               child: TextFormField(
-                validator: (String? value) {
-                  // ignore: prefer_is_empty
-                  return (value!.length == 0) ? 'please fill this field' : null;
-                },
+                // validator: (String? value) {
+                //   // ignore: prefer_is_empty
+                //   return (value!.length == 0) ? 'please fill this field' : null;
+                // },
                 controller: _ctrlr,
                 decoration: const InputDecoration(
                     border: OutlineInputBorder(), hintText: "email"),
@@ -71,10 +71,10 @@ class _LoginState extends State<Login> {
             Padding(
               padding: const EdgeInsets.all(10.0),
               child: TextFormField(
-                validator: (String? value) {
-                  // ignore: prefer_is_empty
-                  return validatePassword(value!);
-                },
+                // validator: (String? value) {
+                //   // ignore: prefer_is_empty
+                //  // return validatePassword(value!);
+                // },
                 obscureText: true,
                 decoration: const InputDecoration(
                     border: OutlineInputBorder(), hintText: "pasword"),
@@ -93,7 +93,7 @@ class _LoginState extends State<Login> {
                     context,
                     MaterialPageRoute(
                       // ignore: non_constant_identifier_names
-                      builder: (Context) => const donate(),
+                      builder: (Context) => donate(),
                     ),
                   );
                   Fluttertoast.showToast(
